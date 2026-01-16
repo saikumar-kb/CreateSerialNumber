@@ -1,0 +1,992 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001" Alias="SAP__self">
+            <Annotation Term="SAP__core.SchemaVersion" String="1.2.0"/>
+            <EntityType Name="MaterialSerialNumberWarranty_Type">
+                <Key>
+                    <PropertyRef Name="Material"/>
+                    <PropertyRef Name="SerialNumber"/>
+                    <PropertyRef Name="Equipment"/>
+                    <PropertyRef Name="WarrantyCategory"/>
+                </Key>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="SerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="Equipment" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="WarrantyCategory" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="WarrantyType" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="MasterWarranty" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="WarrantyStartDate" Type="Edm.Date"/>
+                <Property Name="WarrantyEndDate" Type="Edm.Date"/>
+                <Property Name="WrntyIsInhtdFromSuperiorObject" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="WrntyIsPassedOnToChildObject" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.SAP__Message)" Nullable="false"/>
+                <NavigationProperty Name="_EquipmentMaterialSerialNumber" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false" Partner="_Warranty">
+                    <ReferentialConstraint Property="Material" ReferencedProperty="Material"/>
+                    <ReferentialConstraint Property="SerialNumber" ReferencedProperty="SerialNumber"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="MaterialSerialNumberPartner_Type">
+                <Key>
+                    <PropertyRef Name="Material"/>
+                    <PropertyRef Name="SerialNumber"/>
+                    <PropertyRef Name="Equipment"/>
+                    <PropertyRef Name="PartnerFunction"/>
+                    <PropertyRef Name="EquipmentPartnerObjectNmbr"/>
+                </Key>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="SerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="Equipment" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="PartnerFunction" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="EquipmentPartnerObjectNmbr" Type="Edm.String" Nullable="false" MaxLength="6"/>
+                <Property Name="PartnerFunctionType" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="EquipmentPartner" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="CreatedByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="CreationDate" Type="Edm.Date"/>
+                <Property Name="CreationTime" Type="Edm.TimeOfDay" Nullable="false"/>
+                <Property Name="LastChangedByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="LastChangeTime" Type="Edm.TimeOfDay" Nullable="false"/>
+                <Property Name="LastChangeDate" Type="Edm.Date"/>
+                <Property Name="MaintObjectInternalID" Type="Edm.String" Nullable="false" MaxLength="22"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.SAP__Message)" Nullable="false"/>
+                <NavigationProperty Name="_EquipmentMaterialSerialNumber" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false" Partner="_Partner">
+                    <ReferentialConstraint Property="Material" ReferencedProperty="Material"/>
+                    <ReferentialConstraint Property="SerialNumber" ReferencedProperty="SerialNumber"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="MaterialSerialNumber_Type">
+                <Key>
+                    <PropertyRef Name="Material"/>
+                    <PropertyRef Name="SerialNumber"/>
+                </Key>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="SerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="Equipment" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="EquipmentCategory" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="UniqueItemIdentifier" Type="Edm.String" Nullable="false" MaxLength="72"/>
+                <Property Name="UniqueItemIdentifierStrucType" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="UniqueItemIdentifierRespPlant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="MaintObjectInternalID" Type="Edm.String" Nullable="false" MaxLength="22"/>
+                <Property Name="HasEquipmentData" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="EquipmentHasStockInformation" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="CreatedByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="LastChangedByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="CreationDate" Type="Edm.Date"/>
+                <Property Name="LastChangeDate" Type="Edm.Date"/>
+                <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset"/>
+                <Property Name="MatlSrlNmbrMasterBatch" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="MatlSrlNmbrLastGdsMvtDte" Type="Edm.Date"/>
+                <Property Name="MaterialSerialNumberStockBatch" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="InventoryStockType" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="StorageLocation" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="InventorySpecialStockType" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="Customer" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Supplier" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="SalesOrder" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="SalesOrderItem" Type="Edm.String" Nullable="false" MaxLength="6"/>
+                <Property Name="WBSElement" Type="Edm.String" Nullable="false" MaxLength="24"/>
+                <Property Name="StockOwner" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="MatlSrlNmbrIsAvailable" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsDeleted" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsMrkdForDeltn" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsInactive" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsInstalled" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsAllcToParent" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsInWarehouse" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsAssgdToDeliv" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsAtCustomer" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsUndrCnstrctn" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsOnHold" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsLocked" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsIDUndefined" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrIsAssgdToJITCall" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrDocIsCreated" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrHndlgUntIsAssgd" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrInvtryIsActv" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrUUIDIsGnrtd" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrUUIDIsAttached" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrUUIDIsSent" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="MatlSrlNmbrUUIDIsConfd" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.SAP__Message)" Nullable="false"/>
+                <NavigationProperty Name="_Partner" Type="Collection(com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumberPartner_Type)" Partner="_EquipmentMaterialSerialNumber">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="_Warranty" Type="Collection(com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumberWarranty_Type)" Partner="_EquipmentMaterialSerialNumber">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <ComplexType Name="SerializedMatlItmChgMatlR_Type">
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="SerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+            </ComplexType>
+            <ComplexType Name="SerializedMatlItmChgSrlNmbrR_Type">
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="SerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+            </ComplexType>
+            <ComplexType Name="EquipCrteMassMatlSrlNmbrR_Type">
+                <Property Name="SerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+            </ComplexType>
+            <ComplexType Name="D_EQUIPCREATESERIALNUMBERLISTP">
+                <Property Name="SerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+            </ComplexType>
+            <ComplexType Name="SAP__Message">
+                <Property Name="code" Type="Edm.String" Nullable="false"/>
+                <Property Name="message" Type="Edm.String" Nullable="false"/>
+                <Property Name="target" Type="Edm.String"/>
+                <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="false"/>
+                <Property Name="transition" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="numericSeverity" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="longtextUrl" Type="Edm.String"/>
+            </ComplexType>
+            <Action Name="ChangeMaintenancePlant" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+                <Parameter Name="MaintenancePlant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <ReturnType Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+            </Action>
+            <Action Name="ActvtSrlzdMatlItmEquipmentData" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+                <ReturnType Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+            </Action>
+            <Action Name="ChangeMaterial" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+                <Parameter Name="Material" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <ReturnType Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.SerializedMatlItmChgMatlR_Type" Nullable="false"/>
+            </Action>
+            <Action Name="SetSrlzdMaterialItemToInactive" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+            </Action>
+            <Action Name="ChangeEquipmentCategory" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+                <Parameter Name="EquipmentCategory" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <ReturnType Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+            </Action>
+            <Action Name="ResetSrlzdMatlItmFrmDeletion" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+            </Action>
+            <Action Name="ChgSrlzdMatlItemSerialNumber" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+                <Parameter Name="SerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <ReturnType Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.SerializedMatlItmChgSrlNmbrR_Type" Nullable="false"/>
+            </Action>
+            <Action Name="ChangeUniqueItemIdentifier" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+                <Parameter Name="UniqueItemIdentifier" Type="Edm.String" Nullable="false" MaxLength="72"/>
+                <ReturnType Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+            </Action>
+            <Action Name="CreateMassMaterialSerialNumber" IsBound="true">
+                <Parameter Name="_it" Type="Collection(com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type)" Nullable="false"/>
+                <Parameter Name="Material" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Parameter Name="EquipmentCategory" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Parameter Name="UniqueItemIdentifierRespPlant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Parameter Name="EquipMaterialLastSerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Parameter Name="EquipmentNumberOfSerialNumbers" Type="Edm.Int32" Nullable="false"/>
+                <Parameter Name="EquipmentFromSerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Parameter Name="EquipmentToSerialNumber" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Parameter Name="_SerialList" Type="Collection(com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.D_EQUIPCREATESERIALNUMBERLISTP)" Nullable="false"/>
+                <ReturnType Type="Collection(com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.EquipCrteMassMatlSrlNmbrR_Type)" Nullable="false"/>
+            </Action>
+            <Action Name="RsetSrlzdMatlItemFromInactive" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+            </Action>
+            <Action Name="SetSrlzdMaterialItemToDeletion" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type" Nullable="false"/>
+            </Action>
+            <EntityContainer Name="Container">
+                <EntitySet Name="MaterialSerialNumber" EntityType="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumber_Type">
+                    <NavigationPropertyBinding Path="_Partner" Target="MaterialSerialNumberPartner"/>
+                    <NavigationPropertyBinding Path="_Warranty" Target="MaterialSerialNumberWarranty"/>
+                </EntitySet>
+                <EntitySet Name="MaterialSerialNumberPartner" EntityType="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumberPartner_Type">
+                    <NavigationPropertyBinding Path="_EquipmentMaterialSerialNumber" Target="MaterialSerialNumber"/>
+                </EntitySet>
+                <EntitySet Name="MaterialSerialNumberWarranty" EntityType="com.sap.gateway.srvd_a2x.api_materialserialnumber.v0001.MaterialSerialNumberWarranty_Type">
+                    <NavigationPropertyBinding Path="_EquipmentMaterialSerialNumber" Target="MaterialSerialNumber"/>
+                </EntitySet>
+            </EntityContainer>
+            <Annotations Target="SAP__self.SerializedMatlItmChgMatlR_Type/Material">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Material"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Material Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SerializedMatlItmChgMatlR_Type/SerialNumber">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GERNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SerializedMatlItmChgSrlNmbrR_Type/Material">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Material"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Material Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SerializedMatlItmChgSrlNmbrR_Type/SerialNumber">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GERNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.EquipCrteMassMatlSrlNmbrR_Type/SerialNumber">
+                <Annotation Term="SAP__common.Label" String="Last Serial Number"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="Serial Number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GERNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.D_EQUIPCREATESERIALNUMBERLISTP/SerialNumber">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GERNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type/Material">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Material"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Material Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type/SerialNumber">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GERNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type/Equipment">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Equipment"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Equipment Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EQUNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type/WarrantyCategory">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Warranty category"/>
+                <Annotation Term="SAP__common.Heading" String="Ct"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GATYP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type/WarrantyType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Warranty type"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GAART"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type/MasterWarranty">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Master warranty"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Master warranty number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MGANR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type">
+                <Annotation Term="SAP__common.Label" String="Material Serial Number Warranty"/>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/MaterialSerialNumberWarranty">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="RequiredProperties">
+                            <Collection>
+                                <PropertyPath>WarrantyType</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_EquipmentMaterialSerialNumber</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/Material">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Material"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Material Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/SerialNumber">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GERNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/Equipment">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Equipment"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Equipment Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EQUNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/PartnerFunction">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Partner Function"/>
+                <Annotation Term="SAP__common.Heading" String="PartF"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PARVW_UNV"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/EquipmentPartnerObjectNmbr">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Counter"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Counter for differentiation 6-digit"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/PartnerFunctionType">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Partner Type"/>
+                <Annotation Term="SAP__common.Heading" String="NoTy."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Type of partner number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=NRART"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/EquipmentPartner">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Partner"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=I_PARNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/CreatedByUser">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Created By"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Person Responsible for Creating the Object"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/CreationDate">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Created On"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Record Creation Date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/CreationTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Created At"/>
+                <Annotation Term="SAP__common.Heading" String="CreatTme"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Time at Which Record Was Added"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/LastChangedByUser">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Changed By"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Person Who Changed Object"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/LastChangeTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Time of Change"/>
+                <Annotation Term="SAP__common.Heading" String="ChgeTime"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AEZEIT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/LastChangeDate">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Changed On"/>
+                <Annotation Term="SAP__common.Heading" String="Chngd On"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Last Changed On"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type/MaintObjectInternalID">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Object Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=J_OBJNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberPartner_Type">
+                <Annotation Term="SAP__common.Label" String="Partner for Material Serial Number"/>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/MaterialSerialNumberPartner">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="RequiredProperties">
+                            <Collection>
+                                <PropertyPath>PartnerFunction</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_EquipmentMaterialSerialNumber</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/Material">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Material"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Material Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/SerialNumber">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GERNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/Equipment">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Equipment"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Equipment Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EQUNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/EquipmentCategory">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Equipment category"/>
+                <Annotation Term="SAP__common.Heading" String="C"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EQTYP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/UniqueItemIdentifier">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Unique Item ID"/>
+                <Annotation Term="SAP__common.Heading" String="Unique Item Identifier"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Unique Item Identifier"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/UniqueItemIdentifierStrucType">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="IUID Type"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Structure Type of UII"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=IUID_TYPE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/UniqueItemIdentifierRespPlant">
+                <Annotation Term="SAP__core.Immutable"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Resp. Plant UII"/>
+                <Annotation Term="SAP__common.Heading" String="Plant Responsible for UII"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Plant Responsible for UII"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=UII_PLANT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MaintObjectInternalID">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Object Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=J_OBJNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/EquipmentHasStockInformation">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Has Stock Information"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Indicator: Stock Information Available"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/CreatedByUser">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Created By"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Person Responsible for Creating the Object"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/LastChangedByUser">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Changed By"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Person Who Changed Object"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/CreationDate">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Created On"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Record Creation Date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/LastChangeDate">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Changed On"/>
+                <Annotation Term="SAP__common.Heading" String="Chngd On"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Last Changed On"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/LastChangeDateTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Short Time Stamp"/>
+                <Annotation Term="SAP__common.Heading" String="Short Form of Time Stamp"/>
+                <Annotation Term="SAP__common.QuickInfo" String="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=TZNTSTMPS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrMasterBatch">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Batch"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Batch Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=CHARG_D"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MaterialSerialNumberStockBatch">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Stock batch"/>
+                <Annotation Term="SAP__common.Heading" String="StockBatch"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Batch Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=B_CHARGE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/InventoryStockType">
+                <Annotation Term="SAP__common.SAPObjectNodeTypeReference" String="InventoryStockType"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Stock Type"/>
+                <Annotation Term="SAP__common.Heading" String="PP"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Stock Type of Goods Movement (Primary Posting)"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LBBSA"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/Plant">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Plant"/>
+                <Annotation Term="SAP__common.Heading" String="Plnt"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WERKS_D"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/StorageLocation">
+                <Annotation Term="SAP__common.SAPObjectNodeTypeReference" String="StorageLocation"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Storage Location"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LGORT_D"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/InventorySpecialStockType">
+                <Annotation Term="SAP__common.SAPObjectNodeTypeReference" String="InventorySpecialStockType"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Special Stock"/>
+                <Annotation Term="SAP__common.Heading" String="S"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Special Stock Indicator"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SOBKZ"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/Customer">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Spec. stock customer"/>
+                <Annotation Term="SAP__common.Heading" String="Stck cust."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Special stock customer account number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=B_KUNNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/Supplier">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Special stock vendor"/>
+                <Annotation Term="SAP__common.Heading" String="StckVendor"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Account number of the vendor"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=B_LIFNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/SalesOrder">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Sales Order"/>
+                <Annotation Term="SAP__common.Heading" String="Sales Ord."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Sales Order Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KDAUF"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/SalesOrderItem">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Sales Order Item"/>
+                <Annotation Term="SAP__common.Heading" String="SO Item"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Item Number in Sales Order"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KDPOS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/WBSElement">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="WBS Element"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Work Breakdown Structure Element (WBS Element) Edited"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PS_POSID_EDIT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/StockOwner">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Owner of stock"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=OWNER_D"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsAvailable">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsDeleted">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsMrkdForDeltn">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsInactive">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsInstalled">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsAllcToParent">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsInWarehouse">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsAssgdToDeliv">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsAtCustomer">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsUndrCnstrctn">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsOnHold">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsLocked">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsIDUndefined">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrIsAssgdToJITCall">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrDocIsCreated">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrHndlgUntIsAssgd">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrInvtryIsActv">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrUUIDIsGnrtd">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrUUIDIsAttached">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrUUIDIsSent">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrUUIDIsConfd">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Checkbox"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/_Partner">
+                <Annotation Term="SAP__common.Composition"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/MaterialSerialNumber">
+                <Annotation Term="SAP__capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Partner"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="true"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Warranty"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="true"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="RequiredProperties">
+                            <Collection>
+                                <PropertyPath>Material</PropertyPath>
+                                <PropertyPath>EquipmentCategory</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_Partner</PropertyPath>
+                                <PropertyPath>_Warranty</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/_Warranty">
+                <Annotation Term="SAP__common.Composition"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ChangeMaintenancePlant(SAP__self.MaterialSerialNumber_Type)/MaintenancePlant">
+                <Annotation Term="SAP__common.Label" String="Maintenance Plant"/>
+                <Annotation Term="SAP__common.ValueListForValidation" String=""/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="Plnt"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Maintenance Plant"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SWERK"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ChangeMaterial(SAP__self.MaterialSerialNumber_Type)/Material">
+                <Annotation Term="SAP__common.Label" String="Material"/>
+                <Annotation Term="SAP__common.ValueListForValidation" String=""/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="Material"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Material Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ChangeEquipmentCategory(SAP__self.MaterialSerialNumber_Type)/EquipmentCategory">
+                <Annotation Term="SAP__common.Label" String="Category"/>
+                <Annotation Term="SAP__common.ValueListForValidation" String=""/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="C"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Equipment category"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EQTYP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ChgSrlzdMatlItemSerialNumber(SAP__self.MaterialSerialNumber_Type)/SerialNumber">
+                <Annotation Term="SAP__common.Label" String="Serial Number"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="Serial Number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GERNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ChangeUniqueItemIdentifier(SAP__self.MaterialSerialNumber_Type)/UniqueItemIdentifier">
+                <Annotation Term="SAP__common.Label" String="Unique Item Identifier"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="Unique Item Identifier"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Unique Item Identifier"/>
+            </Annotations>
+            <Annotations Target="SAP__self.CreateMassMaterialSerialNumber(Collection(SAP__self.MaterialSerialNumber_Type))/Material">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__core.OptionalParameter"/>
+                <Annotation Term="SAP__common.Label" String="Material"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Material Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.CreateMassMaterialSerialNumber(Collection(SAP__self.MaterialSerialNumber_Type))/EquipmentCategory">
+                <Annotation Term="SAP__common.Label" String="Category"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__core.OptionalParameter"/>
+                <Annotation Term="SAP__common.Heading" String="C"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Equipment category"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EQTYP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.CreateMassMaterialSerialNumber(Collection(SAP__self.MaterialSerialNumber_Type))/UniqueItemIdentifierRespPlant">
+                <Annotation Term="SAP__common.Label" String="Responsible Plant UII"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__core.OptionalParameter"/>
+                <Annotation Term="SAP__common.Heading" String="Plant Responsible for UII"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Plant Responsible for UII"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=UII_PLANT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.CreateMassMaterialSerialNumber(Collection(SAP__self.MaterialSerialNumber_Type))/EquipMaterialLastSerialNumber">
+                <Annotation Term="SAP__common.Label" String="Last Serial Number"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__core.OptionalParameter"/>
+                <Annotation Term="SAP__common.Heading" String="Last num.SerialNo"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Last Numerical Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LSERNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.CreateMassMaterialSerialNumber(Collection(SAP__self.MaterialSerialNumber_Type))/EquipmentNumberOfSerialNumbers">
+                <Annotation Term="SAP__common.Label" String="Number of Serial Numbers"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__core.OptionalParameter"/>
+                <Annotation Term="SAP__common.Heading" String="No. serial numbers"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Number of Serial Numbers/Pieces of Equipment to be Created"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ANZSER"/>
+            </Annotations>
+            <Annotations Target="SAP__self.CreateMassMaterialSerialNumber(Collection(SAP__self.MaterialSerialNumber_Type))/EquipmentFromSerialNumber">
+                <Annotation Term="SAP__common.Label" String="From Serial Number"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__core.OptionalParameter"/>
+                <Annotation Term="SAP__common.Heading" String="From serial number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="From Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SERVON"/>
+            </Annotations>
+            <Annotations Target="SAP__self.CreateMassMaterialSerialNumber(Collection(SAP__self.MaterialSerialNumber_Type))/EquipmentToSerialNumber">
+                <Annotation Term="SAP__common.Label" String="To Serial Number"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__core.OptionalParameter"/>
+                <Annotation Term="SAP__common.Heading" String="To serial number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="To Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SERBIS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type">
+                <Annotation Term="SAP__common.Label" String="Material Serial Number"/>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="IANATimezoneFormat" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="TextDirectionLayout" Bool="true"/>
+                        <PropertyValue Property="Treeview" Bool="true"/>
+                        <PropertyValue Property="UploadToFileShare" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type/WarrantyStartDate">
+                <Annotation Term="SAP__common.Label" String="Warranty"/>
+                <Annotation Term="SAP__common.Heading" String="Warr. Date"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Warranty Date"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GWLDT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type/WarrantyEndDate">
+                <Annotation Term="SAP__common.Label" String="Warranty end date"/>
+                <Annotation Term="SAP__common.Heading" String="WtyEnd"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Date on which the warranty ends"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GWLEN"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type/WrntyIsInhtdFromSuperiorObject">
+                <Annotation Term="SAP__common.Label" String="InheritWarranty"/>
+                <Annotation Term="SAP__common.Heading" String="InhWarrnty"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Indicator, Whether Technical Object Should Inherit Warranty"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WAGET"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumberWarranty_Type/WrntyIsPassedOnToChildObject">
+                <Annotation Term="SAP__common.Label" String="Pass on warrnty"/>
+                <Annotation Term="SAP__common.Heading" String="PW"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Indicator: Pass on Warranty"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GAERB"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/HasEquipmentData">
+                <Annotation Term="SAP__common.Label" String="EquipmentData exists"/>
+                <Annotation Term="SAP__common.Heading" String="Equi. Data"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Equipment data exists"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EQUIP_KNZ"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialSerialNumber_Type/MatlSrlNmbrLastGdsMvtDte">
+                <Annotation Term="SAP__common.Label" String="Date L.GoodsMvt"/>
+                <Annotation Term="SAP__common.Heading" String="Date of Last Goods Movemnt"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Date of Last Goods Movement"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=DATLWB"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SAP__VIRTUAL_CO_TY_6/_SerialList/SerialNumber">
+                <Annotation Term="SAP__common.Label" String="Serial Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GERNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.CreateMassMaterialSerialNumber(Collection(SAP__self.MaterialSerialNumber_Type))/_SerialList">
+                <Annotation Term="SAP__core.OptionalParameter"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

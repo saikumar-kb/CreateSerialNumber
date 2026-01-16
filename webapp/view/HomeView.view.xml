@@ -1,0 +1,102 @@
+<mvc:View xmlns:filterbar="sap.ui.comp.filterbar" xmlns:f="sap.f" controllerName="excelupload.controller.HomeView"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified"
+    xmlns="sap.m">
+    <f:DynamicPage showFooter="true" >
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>title}"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader>
+                <filterbar:FilterBar search="onPressGo">
+                    <filterbar:filterGroupItems>
+                        <filterbar:FilterGroupItem label="Material" name="Material" groupName="Group1" visibleInFilterBar="true">
+                            <filterbar:control>
+                                <Input id="idMaterial"></Input>
+                            </filterbar:control>
+                        </filterbar:FilterGroupItem>
+                        <filterbar:FilterGroupItem label="Serial" name="Serial" groupName="Group1" visibleInFilterBar="true">
+                            <filterbar:control>
+                                <Input id="idSerial"></Input>
+                            </filterbar:control>
+                        </filterbar:FilterGroupItem>
+                        <filterbar:FilterGroupItem label="Plant" name="Plant" groupName="Group1" visibleInFilterBar="true">
+                            <filterbar:control>
+                                <Input id="idPlant"></Input>
+                            </filterbar:control>
+                        </filterbar:FilterGroupItem>
+                        <filterbar:FilterGroupItem label="Storage Location" name="Storage Location" groupName="Group1" visibleInFilterBar="true">
+                            <filterbar:control>
+                                <Input id="idStorageLoc"></Input>
+                            </filterbar:control>
+                        </filterbar:FilterGroupItem>
+                        <filterbar:FilterGroupItem label="Stock Type" name="Stock Type" groupName="Group1" visibleInFilterBar="true">
+                            <filterbar:control>
+                                <Input id="idStockType"></Input>
+                            </filterbar:control>
+                        </filterbar:FilterGroupItem>
+                        <filterbar:FilterGroupItem label="Supplier" name="Supplier" groupName="Group1" visibleInFilterBar="true">
+                            <filterbar:control>
+                                <Input id="idSupplier"></Input>
+                            </filterbar:control>
+                        </filterbar:FilterGroupItem>
+                    </filterbar:filterGroupItems>
+                </filterbar:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Table id="IdTable"  items="{localModel>/items}">
+                <headerToolbar>
+                    <OverflowToolbar >
+                        <Title text="Upload Excel Data"></Title>
+                        <ToolbarSpacer ></ToolbarSpacer>
+                        <u:FileUploader id="FileUploaderId" sameFilenameAllowed="true" iconOnly="false" buttonOnly="true" fileType="XLSX,xlsx"
+									icon="sap-icon://upload" iconFirst="true" style="Emphasized" change="onUpload"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column >
+                        <Text text="Material"></Text>
+                    </Column>
+                    <Column >
+                        <Text text="Serial"></Text>
+                    </Column>
+                    <Column >
+                        <Text text="Plant"></Text>
+                    </Column>
+                    <Column >
+                        <Text text="Storage Location"></Text>
+                    </Column>
+                    <Column >
+                        <Text text="Stock Type"></Text>
+                    </Column>
+                    <Column >
+                        <Text text="Supplier"></Text>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{localModel>Material}"/>
+                            <Text text="{localModel>Serial}"/>
+                            <Text text="{localModel>Plant}"/>
+                            <Text text="{localModel>StorageLocation}"/>
+                            <Text text="{localModel>StockType}"/>
+                            <Text text="{localModel>Supplier}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+        <f:footer>
+            <OverflowToolbar >
+                <ToolbarSpacer ></ToolbarSpacer>
+                <Button text="Cancel" press="onPressCancel"></Button>
+                <Button text="Create" type="Emphasized" press="onPressCreate"></Button>
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>
